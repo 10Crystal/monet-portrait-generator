@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>莫奈风格画像生成器 · Monet Portrait Generator</title>
+<title>Monet Portrait Generator</title>
 <style>
   :root {
     --lavender: #9B8EC4;
@@ -17,7 +17,7 @@
   }
   * { margin:0; padding:0; box-sizing:border-box; }
   body {
-    font-family: 'Noto Sans SC', system-ui, sans-serif;
+    font-family: 'Noto Sans', 'Noto Sans SC', system-ui, sans-serif;
     background: linear-gradient(135deg, #FBF7F0 0%, #F3E8D9 40%, #DEE8E5 100%);
     min-height: 100vh;
     color: var(--slate);
@@ -25,7 +25,7 @@
   .container { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem; }
 
   h1 {
-    font-family: 'Noto Serif SC', Georgia, serif;
+    font-family: 'Noto Serif', 'Noto Serif SC', Georgia, serif;
     font-size: clamp(1.6rem, 4vw, 2.4rem);
     text-align: center;
     color: var(--lavender);
@@ -74,7 +74,7 @@
     border: 1px solid rgba(155,142,196,0.2);
   }
   .pane h3 {
-    font-family: 'Noto Serif SC', serif;
+    font-family: 'Noto Serif', 'Noto Serif SC', serif;
     font-size: 0.95rem;
     margin-bottom: 0.75rem;
     text-align: center;
@@ -151,13 +151,13 @@
 <body>
 <div class="container">
 
-  <h1>莫奈风格画像生成器</h1>
-  <p class="subtitle">Monet-Style Portrait Generator · 把照片变成印象派油画</p>
+  <h1>Monet Portrait Generator</h1>
+  <p class="subtitle">Turn any photo into an impressionist oil painting</p>
 
   <!-- Upload -->
   <div class="upload-zone" id="upload-zone">
     <span class="icon">🎨</span>
-    <p>点击或拖拽上传一张照片<br><small>Click or drag an image here</small></p>
+    <p>Click or drag an image here to upload</p>
     <input type="file" id="file-input" accept="image/*">
   </div>
 
@@ -165,45 +165,45 @@
   <div class="result-area" id="result-area">
     <div class="panes">
       <div class="pane">
-        <h3>原图 · Original</h3>
+        <h3>Original</h3>
         <canvas id="canvas-original"></canvas>
       </div>
       <div class="pane">
-        <h3>莫奈印象 · Monet Impression</h3>
+        <h3>Monet Impression</h3>
         <canvas id="canvas-monet"></canvas>
       </div>
     </div>
 
     <div class="controls">
       <div class="control-group">
-        <label>笔触数量 <span class="value" id="val-strokes">6000</span></label>
+        <label>Strokes <span class="value" id="val-strokes">6000</span></label>
         <input type="range" id="r-strokes" min="1000" max="20000" value="6000" step="500">
       </div>
       <div class="control-group">
-        <label>笔触大小 <span class="value" id="val-size">1.0</span></label>
+        <label>Size <span class="value" id="val-size">1.0</span></label>
         <input type="range" id="r-size" min="0.3" max="2.5" value="1.0" step="0.1">
       </div>
       <div class="control-group">
-        <label>色彩抖动 <span class="value" id="val-jitter">0.15</span></label>
+        <label>Jitter <span class="value" id="val-jitter">0.15</span></label>
         <input type="range" id="r-jitter" min="0" max="0.4" value="0.15" step="0.01">
       </div>
       <div class="control-group">
-        <label>柔和度 <span class="value" id="val-blur">4</span></label>
+        <label>Softness <span class="value" id="val-blur">4</span></label>
         <input type="range" id="r-blur" min="0" max="12" value="4" step="1">
       </div>
-      <button class="btn-paint" id="btn-render">重新生成</button>
-      <button class="btn-dl" id="btn-download">下载结果</button>
+      <button class="btn-paint" id="btn-render">Re-render</button>
+      <button class="btn-dl" id="btn-download">Download</button>
     </div>
     <p class="status" id="status"></p>
   </div>
 
   <footer>
-    Inspired by Claude Monet · Based on painterly rendering algorithm · All rendering in browser
+    Inspired by Claude Monet · Painterly rendering in the browser
   </footer>
 </div>
 
 <script>
-/* ═══════════════ 莫奈风格笔触渲染引擎 ═══════════════ */
+/* ═══════════════ Monet Painterly Rendering Engine ═══════════════ */
 
 const uploadZone  = document.getElementById('upload-zone');
 const fileInput   = document.getElementById('file-input');
@@ -288,10 +288,10 @@ function renderMonet() {
   const W = canvasMonet.width;
   const H = canvasMonet.height;
 
-  statusEl.textContent = '正在绘制中… Painting in progress…';
+  statusEl.textContent = 'Painting in progress…';
   btnRender.disabled = true;
 
-  /* Step 0: Draw a Monet-tinted background */
+  /* Draw a cream-tinted background */
   ctxMonet.fillStyle = '#FBF7F0';
   ctxMonet.fillRect(0, 0, W, H);
 
@@ -308,8 +308,7 @@ function renderMonet() {
       const progress = i / nStrokes;
       const baseRadius = (2.5 + 12 * (1 - progress)) * sizeMul;   // 12→2.5 px
 
-      /* Random position, slightly biased by image gradient would be nicer
-         but random with colour sampling works well for impressionist effect */
+      /* Random position; colour-sampled from source image */
       const cx = Math.random() * W;
       const cy = Math.random() * H;
 
@@ -322,11 +321,9 @@ function renderMonet() {
       let b = sourceData[idx + 2];
 
       /* Monet colour shift: nudge toward the Monet palette */
-      /* Slightly desaturate and warm-shift */
       const hsl = rgbToHsl(r, g, b);
-      /* Mix with nearest Monet palette colour */
       const monetHsl = nearestMonetColour(hsl[0]);
-      const mix = 0.15 + jitter;   // how much Monet palette influences
+      const mix = 0.15 + jitter;
       const h = lerpAngle(hsl[0], monetHsl[0], mix);
       const s = hsl[1] * (1 - mix * 0.6) + monetHsl[1] * mix * 0.6;
       const l = hsl[2] * (1 - mix * 0.3) + monetHsl[2] * mix * 0.3;
@@ -355,17 +352,11 @@ function renderMonet() {
     }
 
     if (i < nStrokes) {
-      statusEl.textContent = `绘制中… ${Math.round(i/nStrokes*100)}%`;
+      statusEl.textContent = `Painting… ${Math.round(i/nStrokes*100)}%`;
       requestAnimationFrame(paintBatch);
     } else {
       /* Post-processing: soft bloom (Monet's trademark blur) */
       if (blurAmt > 0) {
-        /* Simple box-blur approximation using downscale + upscale */
-        const tmp = document.createElement('canvas');
-        tmp.width = Math.round(W * 0.5);
-        tmp.height = Math.round(H * 0.5);
-        const tctx = tmp.getContext('2d');
-        /* Apply blur via filter */
         const full = document.createElement('canvas');
         full.width = W; full.height = H;
         const fctx = full.getContext('2d');
@@ -377,13 +368,12 @@ function renderMonet() {
         fctx.globalAlpha = 0.35;
         fctx.drawImage(full, 0, 0);
         fctx.globalAlpha = 1;
-        /* Blend original + blurred */
         fctx.drawImage(canvasMonet, 0, 0);
         ctxMonet.clearRect(0, 0, W, H);
         ctxMonet.drawImage(full, 0, 0);
       }
 
-      statusEl.textContent = '完成！Done! 🎨';
+      statusEl.textContent = 'Done! 🎨';
       btnRender.disabled = false;
     }
   }
@@ -435,7 +425,6 @@ function lerpAngle(a, b, t) {
 }
 
 function nearestMonetColour(h) {
-  /* Find closest Monet palette hue to given hue */
   let best = MONET_PALETTE[0];
   let bestDist = Infinity;
   for (const m of MONET_PALETTE) {
