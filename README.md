@@ -2,6 +2,8 @@
 
 Turn any photo into an impressionist oil painting in the style of Claude Monet. Runs entirely in the browser — no backend, no AI model, no dependencies.
 
+> **🎨 [Try it live →](https://10crystal.github.io/monet-portrait-generator/)**
+
 ---
 
 **Author:** Crystal  
@@ -68,8 +70,7 @@ Program's built-in Monet colours (HSL representation):
 
 ### Online
 
-Once GitHub Pages is enabled:  
-`https://10crystal.github.io/monet-portrait-generator/`
+**[10crystal.github.io/monet-portrait-generator](https://10crystal.github.io/monet-portrait-generator/)**
 
 ### Local
 
